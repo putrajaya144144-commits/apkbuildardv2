@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APK BUILD ARD V2</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#06140d;color:#eaffef;font-family:Arial}
+header{padding:18px;background:#0b2818;text-align:center;border-bottom:1px solid #1aff70}
+h2{color:#39ff83;margin:8px}button{background:#16a34a;color:white;border:0;padding:12px;border-radius:10px;margin:4px;cursor:pointer}
+input,textarea,select{width:100%;padding:12px;margin:6px 0;background:#10251a;color:white;border:1px solid #27894b;border-radius:9px}
+nav{display:flex;overflow:auto;background:#0b2115;position:sticky;top:0}
+nav button{min-width:95px;font-size:12px}
+.page{display:none;padding:15px}.active{display:block}
+.card{background:#102b1b;padding:15px;margin:10px 0;border:1px solid #1d713c;border-radius:15px}
+pre{white-space:pre-wrap;overflow:auto;background:#020b06;padding:10px}
+small{color:#9bd9ad}.green{color:#39ff83}
+</style>
+</head>
+<body>
+<header>
+<h2>APK BUILD ARD V2</h2>
+<small>PREMIUM GREEN EDITION • AMZ RAPZ DINZZ</small>
+</header>
+
+<nav>
+<button onclick="show('home')">🏠 Home</button>
+<button onclick="show('ai')">🤖 AI AMZ</button>
+<button onclick="show('ide')">💡 Ide HTML</button>
+<button onclick="show('editor')">📝 Editor</button>
+<button onclick="show('project')">📁 Project</button>
+<button onclick="show('web')">📱 Web2APK</button>
+<button onclick="show('tools')">🛠 Tools</button>
+<button onclick="show('dev')">👨‍💻 Developer</button>
+</nav>
+
+<section id="home" class="page active">
+<div class="card">
+<h2>WELCOME BACK 👋</h2>
+<input id="username" placeholder="Masukkan username">
+<button onclick="saveUser()">SIMPAN PROFIL</button>
+<p id="welcome">Selamat datang!</p>
+</div>
+<div class="card">
+<h3>📊 Dashboard</h3>
+<p>Jam: <b id="clock"></b></p>
+<p>Tanggal: <b id="date"></b></p>
+<p>Status: <span class="green">ONLINE</span></p>
+<p>Versi: ARD V2</p>
+</div>
+<div class="card">
+<h3>📲 Layanan WhatsApp</h3>
+<button onclick="wa('6285280877006')">Bot WA Free</button>
+<button onclick="wa('6285719927517')">Bot Jaga Grup</button>
+<button onclick="wa('6285280877006')">APK Free via WA</button>
+</div>
+</section>
+
+<section id="ai" class="page">
+<h2>🤖 AI AMZ</h2>
+<select id="model"><option value="gemini-2.5-flash">Gemini 2.5 Flash</option></select>
+<input id="key" placeholder="Masukkan Gemini API Key">
+<textarea id="chat" placeholder="Tulis pesan kepada AI..."></textarea>
+<input type="file" id="chatfile" accept="image/*,.txt,.pdf">
+<button onclick="askAI()">KIRIM PESAN</button>
+<div class="card" id="answer">Jawaban AI akan muncul di sini.</div>
+</section>
+
+<section id="ide" class="page">
+<h2>💡 IDE TO HTML</h2>
+<textarea id="idea" placeholder="Masukkan ide aplikasi atau website..."></textarea>
+<label>Masukkan gambar referensi (maksimal 4)</label>
+<input type="file" id="images" accept="image/*" multiple>
+<div id="thumb"></div>
+<button onclick="generate()">GENERATE HTML</button>
+<textarea id="result" rows="12" placeholder="Hasil kode HTML..."></textarea>
+<button onclick="copyCode()">SALIN KODE</button>
+<button onclick="downloadCode()">DOWNLOAD HTML</button>
+<button onclick="preview()">PREVIEW</button>
+</section>
+
+<section id="editor" class="page">
+<h2>📝 HTML EDITOR</h2>
+<textarea id="code" rows="15" placeholder="Tulis kode HTML di sini..."></textarea>
+<button onclick="previewEditor()">PREVIEW</button>
+<button onclick="downloadEditor()">DOWNLOAD</button>
+</section>
+
+<section id="project" class="page">
+<h2>📁 PROJECT MANAGER</h2>
+<input id="pname" placeholder="Nama project">
+<textarea id="pcode" placeholder="Kode project..."></textarea>
+<button onclick="saveProject()">SIMPAN PROJECT</button>
+<div id="projects"></div>
+</section>
+
+<section id="web" class="page">
+<h2>📱 WEB2APK BUILDER</h2>
+<input placeholder="Nama aplikasi">
+<input placeholder="Package name (contoh: com.amz.aplikasi)">
+<input placeholder="Versi aplikasi">
+<input type="file" accept=".html">
+<input type="file" accept="image/*">
+<button onclick="window.open('https://web2apk-cid-nyr-dev.vercel.app/web2apk-site/','_blank')">BUKA WEB2APK 1</button>
+<button onclick="window.open('https://rfweb2apk.rf.gd/','_blank')">BUKA WEB2APK 2</button>
+<small>Proses pembuatan APK dilakukan melalui layanan builder online.</small>
+</section>
+
+<section id="tools" class="page">
+<h2>🛠 40 TOOLS</h2>
+<div id="toolList"></div>
+</section>
+
+<section id="dev" class="page">
+<h2>👨‍💻 DEVELOPER</h2>
+<div class="card">
+<p>Developer: AMZ RAPZ DINZZ</p>
+<p>APK BUILD ARD V2</p>
+<button onclick="wa('6285280877006')">HUBUNGI ADMIN</button>
+<button onclick="wa('6285280877006')">DONASI SEIKHLASNYA</button>
+<button onclick="window.open('https://whatsapp.com/channel/0029Vb9ZwoBAO7RGl5lHbt2G')">ALL INFO UPDATE</button>
+</div>
+<div class="card">
+<h3>API MANAGER</h3>
+<input id="key2" placeholder="Gemini API Key">
+<button onclick="localStorage.api=document.getElementById('key2').value;alert('API tersimpan')">SIMPAN API</button>
+</div>
+</section>
+
+<script>
+function show(id){
+ document.querySelectorAll('.page').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function wa(n){window.open('https://wa.me/'+n)}
+function saveUser(){
+ localStorage.user=username.value;
+ welcome.innerText='WELCOME BACK '+username.value;
+}
+username.value=localStorage.user||'';
+if(localStorage.user)welcome.innerText='WELCOME BACK '+localStorage.user;
+function time(){
+ clock.innerText=new Date().toLocaleTimeString('id-ID');
+ date.innerText=new Date().toLocaleDateString('id-ID');
+}
+setInterval(time,1000);time();
+
+async function askAI(){
+ let key=localStorage.api||document.getElementById('key').value;
+ if(!key)return alert('Masukkan API Key dahulu');
+ answer.innerText='AI sedang berpikir...';
+ try{
+ let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+key,{
+ method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({contents:[{parts:[{text:chat.value}]}]})
+ });
+ let d=await r.json();
+ answer.innerText=d.candidates?.[0]?.content?.parts?.[0]?.text||JSON.stringify(d);
+ }catch(e){answer.innerText='Koneksi gagal: '+e.message}
+}
+
+images.onchange=()=>{
+ thumb.innerHTML='';
+ [...images.files].slice(0,4).forEach(f=>{
+ let img=document.createElement('img');
+ img.src=URL.createObjectURL(f);
+ img.style='width:65px;height:65px;object-fit:cover;margin:5px;border-radius:8px';
+ thumb.appendChild(img);
+ });
+};
+
+async function generate(){
+ let key=localStorage.api||document.getElementById('key').value;
+ if(!key)return alert('Masukkan API Key di menu Developer');
+ result.value='Sedang membuat HTML...';
+ try{
+ let parts=[{text:'Buat kode HTML lengkap satu file berdasarkan ide ini. Keluarkan kode saja: '+idea.value}];
+ for(let f of [...images.files].slice(0,4)){
+  let data=await new Promise(ok=>{let r=new FileReader();r.onload=()=>ok(r.result.split(',')[1]);r.readAsDataURL(f)});
+  parts.push({inline_data:{mime_type:f.type,data}});
+ }
+ let r=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+key,{
+ method:'POST',headers:{'Content-Type':'application/json'},
+ body:JSON.stringify({contents:[{parts}]})
+ });
+ let d=await r.json();
+ result.value=d.candidates?.[0]?.content?.parts?.map(p=>p.text||'').join('')||'Gagal membuat HTML';
+ result.value=result.value.replace(/^```html/i,'').replace(/```$/,'').trim();
+ }catch(e){result.value='Error: '+e.message}
+}
+function copyCode(){navigator.clipboard.writeText(result.value);alert('Kode disalin')}
+function download(text,name){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/html'}));a.download=name;a.click();
+}
+function downloadCode(){download(result.value,'index.html')}
+function preview(){let w=window.open();w.document.write(result.value)}
+function previewEditor(){let w=window.open();w.document.write(code.value)}
+function downloadEditor(){download(code.value,'editor.html')}
+
+function saveProject(){
+ let a=JSON.parse(localStorage.projects||'[]');
+ a.push({name:pname.value,code:pcode.value});
+ localStorage.projects=JSON.stringify(a);loadProjects();
+}
+function loadProjects(){
+ projects.innerHTML='';
+ JSON.parse(localStorage.projects||'[]').forEach((p,i)=>{
+ let d=document.createElement('div');d.className='card';
+ let b=document.createElement('button');b.innerText='BUKA';
+ b.onclick=()=>{pname.value=p.name;pcode.value=p.code;show('project')};
+ let del=document.createElement('button');del.innerText='HAPUS';
+ del.onclick=()=>{let a=JSON.parse(localStorage.projects||'[]');a.splice(i,1);localStorage.projects=JSON.stringify(a);loadProjects()};
+ d.innerText=p.name+' ';d.append(b,del);projects.appendChild(d);
+ });
+}
+loadProjects();
+
+let tools=['Kalkulator','Catatan','To-do List','QR Generator','Barcode Generator','JSON Formatter','HTML Formatter','CSS Formatter','JS Formatter','Color Picker','Color Converter','Text Counter','Word Counter','Password Generator','Stopwatch','Timer','Jam Digital','Unit Converter','Image Compressor','Image Preview','Image Converter','Base64 Encoder','Base64 Decoder','URL Encoder','URL Decoder','Text Reverser','Case Converter','Text Cleaner','HTML Viewer','CSS Preview','JS Tester','UUID Generator','Markdown Preview','File Reader','File Manager','Notes Manager','Random Number','Date Calculator','Percentage Calculator','Website Preview'];
+tools.forEach((t,i)=>{
+ let b=document.createElement('button');b.innerText=(i+1)+'. '+t;
+ b.onclick=()=>toolAction(t);toolList.appendChild(b);
+});
+function toolAction(t){
+ let v=prompt(t+'\\nMasukkan teks atau angka:');
+ if(v===null)return;
+ let out=v;
+ if(t==='Text Reverser')out=v.split('').reverse().join('');
+ if(t==='Word Counter')out='Jumlah kata: '+v.trim().split(/\\s+/).length;
+ if(t==='Text Counter')out='Jumlah karakter: '+v.length;
+ if(t==='Base64 Encoder')out=btoa(v);
+ if(t==='Base64 Decoder'){try{out=atob(v)}catch(e){out='Base64 tidak valid'}}
+ if(t==='URL Encoder')out=encodeURIComponent(v);
+ if(t==='URL Decoder')out=decodeURIComponent(v);
+ if(t==='JSON Formatter'){try{out=JSON.stringify(JSON.parse(v),null,2)}catch(e){out='JSON tidak valid'}}
+ if(t==='HTML Formatter'||t==='HTML Viewer')out=v;
+ if(t==='Random Number')out=Math.floor(Math.random()*Number(v))+1;
+ if(t==='Percentage Calculator')out='Nilai: '+(Number(v)*100)+'%';
+ alert(String(out));
+}
+</script>
+</body>
+</html>
